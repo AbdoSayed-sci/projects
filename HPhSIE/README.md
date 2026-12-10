@@ -2,6 +2,8 @@
 
 A Streamlit-based health physics and biophysics calculator that identifies common physical laws from the variables you provide, numerically solves for one unknown quantity, and produces a downloadable laboratory PDF report with AI-generated context.
 
+**Try the deployed app:** [hphinferenceengine.streamlit.app](https://hphinferenceengine.streamlit.app)
+
 ## Features
 
 - Solves for one unknown variable at a time
@@ -31,11 +33,12 @@ The engine matches the selected variables against the equation library. The prov
 
 ```text
 HPhSIE/
-├── app.py
-├── requirements.txt
+├── .streamlit/
+│   └── config.toml
 ├── .gitignore
-└── .streamlit/
-    └── config.toml
+├── app.py
+├── README.md
+└── requirements.txt
 ```
 
 ## Requirements
@@ -47,36 +50,45 @@ HPhSIE/
 - Groq Python SDK
 - FPDF2
 
-Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Configuration
-
-The application requires a Groq API key.
-
-Create `.streamlit/secrets.toml` inside the `HPhSIE` directory:
-
-```toml
-GROQ_API_KEY = "your-groq-api-key"
-```
-
-The key is read by `app.py` through `st.secrets`. The `.gitignore` file excludes `.streamlit/secrets.toml`, so the key is not intended to be committed to Git.
-
-When deploying on Streamlit Community Cloud, add `GROQ_API_KEY` under **App settings > Secrets** instead.
-
-## Run the Application
+## Run Locally
 
 From the repository root:
 
 ```bash
 cd HPhSIE
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```bash
+# macOS/Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies and start the app:
+
+```bash
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
 Streamlit normally opens the application at `http://localhost:8501`.
+
+## Configure the Groq API Key
+
+The app uses a Groq API key to generate contextual insights. For local use, create `HPhSIE/.streamlit/secrets.toml` with:
+
+```toml
+GROQ_API_KEY = "your-groq-api-key"
+```
+
+The key is read by `app.py` through `st.secrets`. The `.gitignore` excludes `.streamlit/secrets.toml`; do not commit secrets or paste them into source files.
+
+For Streamlit Community Cloud, add `GROQ_API_KEY` under the app's **Settings → Secrets**. Keep the key private and rotate it if it is ever exposed.
 
 ## How to Use
 
@@ -108,16 +120,17 @@ Always verify that inputs use the units shown for each variable.
 
 The PDF report includes:
 
-- The identified physical law
-- The formula reference
+- The identified physical law and formula reference
 - All known input values
 - The calculated result and unit
 - Groq-generated practical or clinical context
 - An educational-use footer
 
-## AI Guidance
+## AI Guidance and Safety
 
-The Groq integration uses the `llama-3.1-8b-instant` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. The response is intended as a learning aid and is not a substitute for professional dosimetry, medical physics, or clinical judgment.
+The Groq integration uses the `llama-3.1-8b-instant` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. AI-generated content may be inaccurate and is not a substitute for professional dosimetry, medical physics, or clinical judgment.
+
+This project is for educational and research-learning purposes. It is not validated for patient care, radiation protection, regulatory compliance, or safety-critical calculations. Use validated professional software and qualified expert review for those purposes.
 
 ## Limitations
 
@@ -125,7 +138,3 @@ The Groq integration uses the `llama-3.1-8b-instant` model. Its system instructi
 - `fsolve` is used to find numerical solutions and can fail or converge to an unsuitable root for an input set.
 - The application applies basic physical positivity and activity checks, not a complete uncertainty or radiological safety assessment.
 - AI output is not audited by a medical physicist and must be reviewed before clinical or operational use.
-
-## Educational Use
-
-This project is for educational and research-learning purposes. For patient care, radiation protection, regulatory compliance, or safety-critical calculations, use validated professional software and qualified expert review.
