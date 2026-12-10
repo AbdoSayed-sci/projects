@@ -1,0 +1,46 @@
+# Public showcase safety
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.secret
+secrets/
+private/
+
+# Private implementation and build artifacts
+src/
+tests/
+build/
+dist/
+*.egg-info/
+*.zip
+*.tar
+*.tar.gz
+*.npz
+*.npy
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Do not publish private scripts or notebooks
+*.ipynb
+*.py
+!examples/
+!examples/*.py
