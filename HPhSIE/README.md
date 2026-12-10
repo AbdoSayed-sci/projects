@@ -1,6 +1,6 @@
 # BioPhysSolve — Socratic Inference Engine
 
-A Streamlit-based health physics and biophysics calculator that identifies common physical laws from the variables you provide, numerically solves for one unknown quantity, and produces a downloadable laboratory PDF report with AI-generated context.
+A Streamlit-based health physics and biophysics calculator that identifies common physical laws from the variables you provide, numerically solves for one unknown quantity, and produces a downloadable PDF report.
 
 **Try the deployed app:** [hphinferenceengine.streamlit.app](https://hphinferenceengine.streamlit.app)
 
@@ -35,11 +35,19 @@ The engine matches the selected variables against the equation library. The prov
 HPhSIE/
 ├── .streamlit/
 │   └── config.toml
+├── tests/
+│   └── test_engine.py
 ├── .gitignore
-├── app.py
 ├── README.md
-└── requirements.txt
+├── ai_context.py
+├── app.py
+├── equations.py
+├── pdf_report.py
+├── requirements.txt
+└── solver.py
 ```
+
+The Python modules separate the Streamlit interface (`app.py`), equation definitions (`equations.py`), numerical solving and validation (`solver.py`), AI-generated context (`ai_context.py`), and PDF generation (`pdf_report.py`). The `tests/` directory contains the engine tests. The local `.streamlit/secrets.toml` file described below is intentionally not tracked in the repository.
 
 ## Requirements
 
@@ -49,6 +57,7 @@ HPhSIE/
 - SciPy
 - Groq Python SDK
 - FPDF2
+- pytest (for running tests)
 
 ## Run Locally
 
@@ -78,6 +87,14 @@ streamlit run app.py
 
 Streamlit normally opens the application at `http://localhost:8501`.
 
+## Run Tests
+
+From the `HPhSIE` directory, run:
+
+```bash
+pytest
+```
+
 ## Configure the Groq API Key
 
 The app uses a Groq API key to generate contextual insights. For local use, create `HPhSIE/.streamlit/secrets.toml` with:
@@ -86,7 +103,7 @@ The app uses a Groq API key to generate contextual insights. For local use, crea
 GROQ_API_KEY = "your-groq-api-key"
 ```
 
-The key is read by `app.py` through `st.secrets`. The `.gitignore` excludes `.streamlit/secrets.toml`; do not commit secrets or paste them into source files.
+The key is read by `ai_context.py` through `st.secrets`. The `.gitignore` excludes `.streamlit/secrets.toml`; do not commit secrets or paste them into source files.
 
 For Streamlit Community Cloud, add `GROQ_API_KEY` under the app's **Settings → Secrets**. Keep the key private and rotate it if it is ever exposed.
 
@@ -128,9 +145,9 @@ The PDF report includes:
 
 ## AI Guidance and Safety
 
-The Groq integration uses the `llama-3.1-8b-instant` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. AI-generated content may be inaccurate and is not a substitute for professional dosimetry, medical physics, or clinical judgment.
+The Groq integration uses the `llama-3.1-8b-instant` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. AI-generated content is not a substitute for professional review.
 
-This project is for educational and research-learning purposes. It is not validated for patient care, radiation protection, regulatory compliance, or safety-critical calculations. Use validated professional software and qualified expert review for those purposes.
+This project is for educational and research-learning purposes. It is not validated for patient care, radiation protection, regulatory compliance, or safety-critical calculations. Use validated professional tools and consult qualified experts for clinical or operational decisions.
 
 ## Limitations
 
