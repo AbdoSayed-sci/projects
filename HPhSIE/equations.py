@@ -1,0 +1,87 @@
+import numpy as np
+
+
+REGISTRY = {
+    "A": {"name": "Final Activity", "unit": "MBq"},
+    "A0": {"name": "Initial Activity", "unit": "MBq"},
+    "lam": {"name": "Decay Constant", "unit": "s^-1"},
+    "t": {"name": "Time", "unit": "s"},
+    "I": {"name": "Final Intensity", "unit": "W/m^2"},
+    "I0": {"name": "Initial Intensity", "unit": "W/m^2"},
+    "mu": {"name": "Linear Atten. Coeff.", "unit": "cm^-1"},
+    "x": {"name": "Thickness", "unit": "cm"},
+    "I1": {"name": "Intensity 1", "unit": "W/m^2"},
+    "d1": {"name": "Distance 1", "unit": "m"},
+    "I2": {"name": "Intensity 2", "unit": "W/m^2"},
+    "d2": {"name": "Distance 2", "unit": "m"},
+    "HVL": {"name": "Half-Value Layer", "unit": "cm"},
+    "Teff": {"name": "Effective Half-Life", "unit": "s"},
+    "Tp": {"name": "Physical Half-Life", "unit": "s"},
+    "Tb": {"name": "Biological Half-Life", "unit": "s"},
+    "X": {"name": "Exposure", "unit": "C/kg"},
+    "Q": {"name": "Charge", "unit": "C"},
+    "m": {"name": "Mass", "unit": "kg"},
+    "D": {"name": "Absorbed Dose", "unit": "Gy"},
+    "E": {"name": "Energy Deposited", "unit": "J"},
+    "X_dot": {"name": "Exposure Rate", "unit": "R/h"},
+    "Gamma": {"name": "Specific Gamma Ray Const.", "unit": "R·cm^2/mCi·h"},
+}
+
+EQUATIONS = [
+    {
+        "id": "decay",
+        "name": "Radioactive Decay Law",
+        "latex": r"A = A_0 e^{-\lambda t}",
+        "vars": {"A", "A0", "lam", "t"},
+        "func": lambda v: v["A"] - v["A0"] * np.exp(-v["lam"] * v["t"]),
+    },
+    {
+        "id": "attenuation",
+        "name": "Photon Attenuation",
+        "latex": r"I = I_0 e^{-\mu x}",
+        "vars": {"I", "I0", "mu", "x"},
+        "func": lambda v: v["I"] - v["I0"] * np.exp(-v["mu"] * v["x"]),
+    },
+    {
+        "id": "inv_square",
+        "name": "Inverse Square Law",
+        "latex": r"I_1 d_1^2 = I_2 d_2^2",
+        "vars": {"I1", "d1", "I2", "d2"},
+        "func": lambda v: v["I1"] * v["d1"] ** 2 - v["I2"] * v["d2"] ** 2,
+    },
+    {
+        "id": "hvl",
+        "name": "Half-Value Layer",
+        "latex": r"HVL = \frac{\ln(2)}{\mu}",
+        "vars": {"HVL", "mu"},
+        "func": lambda v: v["HVL"] - np.log(2) / v["mu"],
+    },
+    {
+        "id": "eff_half_life",
+        "name": "Effective Half-Life",
+        "latex": r"\frac{1}{T_{eff}} = \frac{1}{T_p} + \frac{1}{T_b}",
+        "vars": {"Teff", "Tp", "Tb"},
+        "func": lambda v: 1 / v["Teff"] - (1 / v["Tp"] + 1 / v["Tb"]),
+    },
+    {
+        "id": "exposure",
+        "name": "Radiation Exposure",
+        "latex": r"X = \frac{Q}{m}",
+        "vars": {"X", "Q", "m"},
+        "func": lambda v: v["X"] - v["Q"] / v["m"],
+    },
+    {
+        "id": "absorbed_dose",
+        "name": "Absorbed Dose",
+        "latex": r"D = \frac{E}{m}",
+        "vars": {"D", "E", "m"},
+        "func": lambda v: v["D"] - v["E"] / v["m"],
+    },
+    {
+        "id": "exposure_rate",
+        "name": "Exposure Rate",
+        "latex": r"\dot{X} = \frac{\Gamma A}{d^2}",
+        "vars": {"X_dot", "Gamma", "A", "d1"},
+        "func": lambda v: v["X_dot"] - v["Gamma"] * v["A"] / v["d1"] ** 2,
+    },
+]
