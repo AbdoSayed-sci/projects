@@ -7,7 +7,7 @@ Educational Python applications in this repository:
 
 ## Testing
 
-Install pytest from either project requirements file, then run tests from the repository root:
+Install pytest, then run tests from the repository root:
 
 ```bash
 python -m pip install pytest

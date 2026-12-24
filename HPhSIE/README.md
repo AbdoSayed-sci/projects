@@ -57,7 +57,6 @@ The Python modules separate the Streamlit interface (`app.py`), equation definit
 - SciPy
 - Groq Python SDK
 - FPDF2
-- pytest (for running tests)
 
 ## Run Locally
 
@@ -89,10 +88,11 @@ Streamlit normally opens the application at `http://localhost:8501`.
 
 ## Run Tests
 
-From the `HPhSIE` directory, run:
+From the `HPhSIE` directory, install the test runner and run the tests:
 
 ```bash
-pytest
+python -m pip install pytest
+python -m pytest
 ```
 
 ## Configure the Groq API Key
