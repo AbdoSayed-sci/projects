@@ -1,4 +1,11 @@
+import unicodedata
+
 from fpdf import FPDF
+
+
+def _normalize_core_font_text(text):
+    normalized = unicodedata.normalize("NFKC", text)
+    return normalized.encode("cp1252", errors="replace").decode("cp1252")
 
 
 def generate_pdf_report(eq_name, latex_formula, knowns, result, unit, unknown_key, ai_insight=None):
@@ -42,7 +49,7 @@ def generate_pdf_report(eq_name, latex_formula, knowns, result, unit, unknown_ke
         pdf.set_font("Helvetica", "B", 12)
         pdf.cell(0, 10, "Professor's Biophysics Insight:", ln=True)
         pdf.set_font("Helvetica", "I", 10)
-        pdf.multi_cell(0, 6, ai_insight)
+        pdf.multi_cell(0, 6, _normalize_core_font_text(ai_insight))
 
     pdf.set_y(-20)
     pdf.set_font("Helvetica", "", 8)
