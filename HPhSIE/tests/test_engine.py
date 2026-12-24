@@ -1,3 +1,5 @@
+import pytest
+
 from equations import EQUATIONS, REGISTRY
 from solver import solve_numerical, validate_physics
 
@@ -18,6 +20,28 @@ def test_radioactive_decay_solver():
     result = solve_numerical(equation, knowns, "A")
 
     assert abs(result - 50.002) < 0.5
+
+
+def test_radioactive_decay_cannot_solve_activity_above_initial():
+    equation = equation_by_id("decay")
+
+    with pytest.raises(ValueError, match="Final activity cannot exceed initial activity"):
+        solve_numerical(
+            equation,
+            {"A": 120.0, "A0": 100.0, "t": 1.0},
+            "lam",
+        )
+
+
+def test_radioactive_decay_rejects_negative_decay_constant():
+    equation = equation_by_id("decay")
+
+    with pytest.raises(ValueError, match="lam cannot be negative"):
+        solve_numerical(
+            equation,
+            {"A0": 100.0, "lam": -0.5, "t": 1.0},
+            "A",
+        )
 
 
 def test_attenuation_solver():

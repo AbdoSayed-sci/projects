@@ -1,6 +1,18 @@
 from scipy.optimize import fsolve
 
 
+def _validate_decay_state(state):
+    for key in ("A", "A0", "lam", "t"):
+        if key in state and state[key] < 0:
+            raise ValueError(f"{key} cannot be negative for radioactive decay.")
+
+    if "A" in state and "A0" in state and state["A"] > state["A0"]:
+        raise ValueError(
+            "Final activity cannot exceed initial activity under radioactive decay. "
+            "Check the activity, decay constant, and time inputs."
+        )
+
+
 def validate_physics(knowns, unknown_key, result):
     """Return basic boundary warnings for a solved physical state."""
     test_state = knowns.copy()
@@ -23,6 +35,10 @@ def validate_physics(knowns, unknown_key, result):
 
 
 def solve_numerical(eq, knowns, unknown_key):
+    is_radioactive_decay = eq.get("id") == "decay"
+    if is_radioactive_decay:
+        _validate_decay_state(knowns)
+
     def objective(value):
         test_vars = knowns.copy()
         test_vars[unknown_key] = abs(value[0])
@@ -49,6 +65,13 @@ def solve_numerical(eq, knowns, unknown_key):
     )
 
     if ier != 1:
-        return best_guess
+        result = best_guess
+    else:
+        result = abs(result[0])
 
-    return abs(result[0])
+    if is_radioactive_decay:
+        state = knowns.copy()
+        state[unknown_key] = result
+        _validate_decay_state(state)
+
+    return result

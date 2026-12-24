@@ -168,6 +168,8 @@ if analyze_clicked:
                 file_name=f"Biophysics_Report_{eq['id']}.pdf",
                 mime="application/pdf",
             )
+        except ValueError as error:
+            st.error(f"Calculation rejected: {error}")
         except Exception as error:
             st.error(f"Numerical Solver Failed: {error}")
 
