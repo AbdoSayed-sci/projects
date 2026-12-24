@@ -1,3 +1,5 @@
+from math import exp
+
 from scipy.optimize import fsolve
 
 
@@ -38,6 +40,19 @@ def solve_numerical(eq, knowns, unknown_key):
     is_radioactive_decay = eq.get("id") == "decay"
     if is_radioactive_decay:
         _validate_decay_state(knowns)
+
+        if unknown_key == "A0":
+            try:
+                result = knowns["A"] * exp(knowns["lam"] * knowns["t"])
+            except OverflowError as error:
+                raise ValueError(
+                    "Initial activity exceeds the supported numeric range."
+                ) from error
+
+            state = knowns.copy()
+            state[unknown_key] = result
+            _validate_decay_state(state)
+            return result
 
     def objective(value):
         test_vars = knowns.copy()

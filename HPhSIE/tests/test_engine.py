@@ -1,3 +1,5 @@
+from math import exp
+
 import pytest
 
 from equations import EQUATIONS, REGISTRY
@@ -31,6 +33,18 @@ def test_radioactive_decay_cannot_solve_activity_above_initial():
             {"A": 120.0, "A0": 100.0, "t": 1.0},
             "lam",
         )
+
+
+def test_radioactive_decay_solves_large_initial_activity_analytically():
+    equation = equation_by_id("decay")
+
+    result = solve_numerical(
+        equation,
+        {"A": 100.0, "lam": 10.0, "t": 10.0},
+        "A0",
+    )
+
+    assert result == pytest.approx(100.0 * exp(100.0))
 
 
 def test_radioactive_decay_rejects_negative_decay_constant():
