@@ -5,7 +5,7 @@ from fpdf import FPDF
 
 def _normalize_core_font_text(text):
     normalized = unicodedata.normalize("NFKC", text)
-    return normalized.encode("cp1252", errors="replace").decode("cp1252")
+    return normalized.encode("latin-1", errors="replace").decode("latin-1")
 
 
 def generate_pdf_report(eq_name, latex_formula, knowns, result, unit, unknown_key, ai_insight=None):

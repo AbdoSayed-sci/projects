@@ -9,7 +9,7 @@ def test_pdf_report_handles_unicode_spacing_in_ai_insight():
         result=60.65,
         unit="MBq",
         unknown_key="A",
-        ai_insight="The activity\u202fdecreases over time.",
+        ai_insight="The activity\u202fdecreases—",
     )
 
     assert pdf_bytes.startswith(b"%PDF")
