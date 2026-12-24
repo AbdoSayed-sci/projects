@@ -145,7 +145,7 @@ The PDF report includes:
 
 ## AI Guidance and Safety
 
-The Groq integration uses the `llama-3.1-8b-instant` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. AI-generated content is not a substitute for professional review.
+The Groq integration uses the `openai/gpt-oss-20b` model. Its system instruction asks for concise educational context under three sentences and references ICRP and IAEA concepts. AI-generated content is not a substitute for professional review.
 
 This project is for educational and research-learning purposes. It is not validated for patient care, radiation protection, regulatory compliance, or safety-critical calculations. Use validated professional tools and consult qualified experts for clinical or operational decisions.
 

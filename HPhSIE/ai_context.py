@@ -9,7 +9,7 @@ except KeyError:
     st.stop()
 
 client = Groq(api_key=api_key)
-MODEL_CHOICE = "llama-3.1-8b-instant"
+MODEL_CHOICE = "openai/gpt-oss-20b"
 
 
 def get_ai_insight(eq_name, inputs, result):
